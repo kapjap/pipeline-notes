@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>От коммита до сайта · Конспект CI/CD</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f7f4eb; color: #242d26; font: 1.1rem/1.55 system-ui, sans-serif }
+    main { max-width: 62rem; margin: auto; padding: 3rem clamp(1.3rem, 5vw, 4rem) }
+    header { border-bottom: 2px solid; padding-bottom: 1rem; font: bold .9rem monospace; letter-spacing: .08em }
+    h1 { font: 500 clamp(3rem, 9vw, 6.6rem)/.98 Georgia, serif; letter-spacing: -.05em; max-width: 10em; margin: .7em 0 .35em }
+    header, summary::marker { color: #166146 }
+    p { max-width: 52ch }
+    section { margin-top: 3rem; border-top: 2px solid }
+    details { border-bottom: 1px solid #989f92; padding: 1.1rem 0 }
+    summary { font-weight: 650; cursor: pointer }
+    summary:focus-visible { outline: 2px solid #166146; outline-offset: 4px }
+    code { font-size: .92em; overflow-wrap: anywhere }
+  </style>
+</head>
+<body>
+  <main>
+    <header>ПРАКТИКУМ / CI/CD</header>
+    <h1>От коммита до сайта</h1>
+    <p>Что происходит между командой <code>git push</code> и появлением новой страницы в браузере? Проследите путь одного изменения через GitHub Actions.</p>
+    <section aria-label="Этапы публикации">
+      <details open>
+        <summary>Отправка изменений</summary>
+        <p>Автор меняет заголовок в <code>src/index.html</code>, сохраняет изменение в коммите и отправляет его в ветку <code>main</code>. Событие <code>push</code> запускает workflow.</p>
+      </details>
+      <details>
+        <summary>Подготовка файлов</summary>
+        <p>GitHub выделяет виртуальную машину. Действие <code>checkout</code> копирует на неё файлы коммита, а <code>upload-pages-artifact</code> упаковывает содержимое папки <code>src</code> для публикации.</p>
+      </details>
+      <details>
+        <summary>Публикация страницы</summary>
+        <p>Действие <code>deploy-pages</code> передаёт подготовленные файлы в GitHub Pages. Когда развёртывание завершится, в отчёте запуска появится ссылка на обновлённый сайт.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
